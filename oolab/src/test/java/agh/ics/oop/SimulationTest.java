@@ -13,6 +13,7 @@ class SimulationTest {
     void animal_rotatesCorrectly() {
         Animal animal = new Animal(new Vector2d(2, 2));
         WorldMap map = new RectangularMap(5, 5);
+
         animal.move(MoveDirection.RIGHT, map);
         assertEquals(MapDirection.EAST, animal.getOrientation());
 
@@ -65,13 +66,16 @@ class SimulationTest {
         Simulation simulation = new Simulation(positions, moves, map);
         simulation.run();
 
-        Animal first = map.objectAt(new Vector2d(2, 3));
-        Animal second = map.objectAt(new Vector2d(3, 3));
-
-        assertNotNull(first);
+        WorldElement firstElement = map.objectAt(new Vector2d(2, 3));
+        assertNotNull(firstElement);
+        assertTrue(firstElement instanceof Animal);
+        Animal first = (Animal) firstElement;
         assertEquals(MapDirection.EAST, first.getOrientation());
 
-        assertNotNull(second);
+        WorldElement secondElement = map.objectAt(new Vector2d(3, 3));
+        assertNotNull(secondElement);
+        assertTrue(secondElement instanceof Animal);
+        Animal second = (Animal) secondElement;
         assertEquals(MapDirection.WEST, second.getOrientation());
     }
 
@@ -82,11 +86,12 @@ class SimulationTest {
 
         RectangularMap map = new RectangularMap(5, 5);
         Simulation simulation = new Simulation(positions, moves, map);
-
         simulation.run();
 
-        Animal animal = map.objectAt(new Vector2d(2, 2));
-        assertNotNull(animal);
+        WorldElement elem = map.objectAt(new Vector2d(2, 2));
+        assertNotNull(elem);
+        assertTrue(elem instanceof Animal);
+        Animal animal = (Animal) elem;
         assertEquals(new Vector2d(2, 2), animal.getPosition());
     }
 
@@ -100,10 +105,9 @@ class SimulationTest {
 
         for (int x = 0; x <= 5; x++) {
             for (int y = 0; y <= 5; y++) {
-                assertEquals(null, map.objectAt(new Vector2d(x, y)));
+                assertNull(map.objectAt(new Vector2d(x, y)));
             }
         }
-
     }
 
     @Test
@@ -114,7 +118,7 @@ class SimulationTest {
 
         for (int x = 0; x <= 5; x++) {
             for (int y = 0; y <= 5; y++) {
-                assertEquals(null, map.objectAt(new Vector2d(x, y)));
+                assertNull(map.objectAt(new Vector2d(x, y)));
             }
         }
     }

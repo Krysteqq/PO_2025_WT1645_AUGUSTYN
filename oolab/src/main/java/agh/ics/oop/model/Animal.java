@@ -3,7 +3,7 @@ package agh.ics.oop.model;
 import agh.ics.oop.MapDirection;
 import agh.ics.oop.Vector2d;
 
-public class Animal {
+public class Animal implements WorldElement{
     private MapDirection orientation;
     private Vector2d position;
 
