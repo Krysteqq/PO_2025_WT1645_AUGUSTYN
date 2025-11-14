@@ -21,16 +21,14 @@ public class GrassField extends AbstractWorldMap{
     }
 
     private void generateGrass(int n) {
-        int maxCordinate = (int) Math.sqrt(n * 10);
-        while (grasses.size() < n) {
-            int cord_x = random.nextInt(maxCordinate + 1);
-            int cord_y = random.nextInt(maxCordinate + 1);
-            Vector2d position = new Vector2d(cord_x, cord_y);
-            if (!grasses.containsKey(position)) {
-                grasses.put(position, new Grass(position));
-            }
+        int maxCoordinate = (int) Math.sqrt(n * 10);
+        RandomPositionGenerator generator = new RandomPositionGenerator(maxCoordinate, maxCoordinate, n);
+
+        for (Vector2d position : generator) {
+            grasses.put(position, new Grass(position));
         }
     }
+
 
     @Override
     public boolean isOccupied(Vector2d position) {

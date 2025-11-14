@@ -12,4 +12,5 @@ public class World {
         Simulation simulation = new Simulation(positions, directions, map);
         simulation.run();
     }
+
 }
