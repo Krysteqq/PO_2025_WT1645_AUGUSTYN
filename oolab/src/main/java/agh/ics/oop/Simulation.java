@@ -15,10 +15,11 @@ public class Simulation {
 
         for (Vector2d position : positions) {
             Animal animal = new Animal(position);
-            if (map.place(animal)) {
+            try {
+                map.place(animal);
                 animals.add(animal);
-            } else {
-                System.out.println("Nie można umieścić zwierzęcia na pozycji " + position);
+            } catch (IncorrectPositionException e) {
+                System.out.println(e.getMessage());
             }
         }
     }
@@ -33,8 +34,6 @@ public class Simulation {
             MoveDirection move = directions.get(i);
             Animal animal = animals.get(i % n);
             map.move(animal, move);
-            System.out.println("\nRuch " + (i + 1) + ": " + move);
-            System.out.println(map);
         }
     }
 }

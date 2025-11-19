@@ -6,11 +6,13 @@ import java.util.HashMap;
 import java.util.Map;
 import java.util.Collection;
 import java.util.ArrayList;
+import java.util.List;
 import agh.ics.oop.Vector2d;
 
-public abstract class AbstractWorldMap implements WorldMap{
+public abstract class AbstractWorldMap implements WorldMap {
     protected Map<Vector2d, Animal> animals = new HashMap<>();
     protected MapVisualizer visualizer = new MapVisualizer(this);
+    private List<MapChangeListener> observers = new ArrayList<>();
 
     @Override
     public boolean canMoveTo(Vector2d position) {
@@ -18,12 +20,14 @@ public abstract class AbstractWorldMap implements WorldMap{
     }
 
     @Override
-    public boolean place(Animal animal) {
+    public boolean place(Animal animal) throws IncorrectPositionException {
         if (canMoveTo(animal.getPosition())) {
             animals.put(animal.getPosition(), animal);
+
+            mapChanged("Placed Animal at " + animal.getPosition());
             return true;
         }
-        return false;
+        throw new IncorrectPositionException(animal.getPosition());
     }
 
     @Override
@@ -34,6 +38,8 @@ public abstract class AbstractWorldMap implements WorldMap{
         if (!oldPosition.equals(newPosition)) {
             animals.remove(oldPosition);
             animals.put(newPosition, animal);
+
+            mapChanged("Animal move from " + oldPosition + " to " + newPosition);
         }
     }
 
@@ -54,5 +60,32 @@ public abstract class AbstractWorldMap implements WorldMap{
     public Collection<WorldElement> getElements() {
         return new ArrayList<>(animals.values());
     }
+
+    public abstract Boundary getCurrentBounds();
+
+    public void addObserver(MapChangeListener observer) {
+        observers.add(observer);
+    }
+
+    public void removeObserver(MapChangeListener observer) {
+        observers.remove(observer);
+    }
+
+    public void mapChanged(String message) {
+        for (MapChangeListener observer: observers) {
+            observer.mapChanged(this, message);
+        }
+    }
+
+    public int sizeObservers() {
+        return observers.size();
+    }
+
+    @Override
+    public String toString() {
+        Boundary bounds = getCurrentBounds();
+        return visualizer.draw(bounds.lowerLeft(), bounds.upperRight());
+    }
+
 
 }

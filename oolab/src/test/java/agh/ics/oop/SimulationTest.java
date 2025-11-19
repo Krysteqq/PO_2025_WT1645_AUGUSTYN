@@ -25,7 +25,7 @@ class SimulationTest {
     }
 
     @Test
-    void animal_movesToCorrectPositionWithinMap() {
+    void animal_movesToCorrectPositionWithinMap() throws IncorrectPositionException {
         RectangularMap map = new RectangularMap(5, 5);
         Animal animal = new Animal(new Vector2d(2, 2));
         map.place(animal);
@@ -39,7 +39,7 @@ class SimulationTest {
     }
 
     @Test
-    void animal_doesNotMoveOutsideMap() {
+    void animal_doesNotMoveOutsideMap() throws IncorrectPositionException {
         RectangularMap map = new RectangularMap(5, 5);
 
         Animal northAnimal = new Animal(new Vector2d(2, 5));

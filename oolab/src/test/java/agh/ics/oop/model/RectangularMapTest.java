@@ -20,7 +20,7 @@ class RectangularMapTest {
     }
 
     @Test
-    void check_canMoveTo_WhenPlaceOccupied() {
+    void check_canMoveTo_WhenPlaceOccupied() throws IncorrectPositionException {
         RectangularMap map = new RectangularMap(5, 5);
         Animal animal = new Animal(new Vector2d(1, 2));
         map.place(animal);
@@ -28,7 +28,7 @@ class RectangularMapTest {
     }
 
     @Test
-    void check_PlacingAnimalToMap() {
+    void check_PlacingAnimalToMap() throws IncorrectPositionException {
         RectangularMap map = new RectangularMap(5, 5);
         Animal animal = new Animal(new Vector2d(1, 2));
         assertTrue(map.place(animal));
@@ -37,7 +37,16 @@ class RectangularMapTest {
     }
 
     @Test
-    void check_AnimalMovesCorrectly() {
+    void placeThrowsExceptionOnInvalidPosition() {
+        RectangularMap map = new RectangularMap(5, 5);
+        Animal animal = new Animal(new Vector2d(10, 10));
+
+        assertThrows(IncorrectPositionException.class, () -> map.place(animal));
+    }
+
+
+    @Test
+    void check_AnimalMovesCorrectly() throws IncorrectPositionException {
         RectangularMap map = new RectangularMap(5, 5);
         Animal animal = new Animal(new Vector2d(1, 2));
         map.place(animal);
@@ -49,7 +58,7 @@ class RectangularMapTest {
     }
 
     @Test
-    void check_PlaceIsOccupiedAndIsCorrectObjectAt() {
+    void check_PlaceIsOccupiedAndIsCorrectObjectAt() throws IncorrectPositionException {
         RectangularMap map = new RectangularMap(5, 5);
         Animal animal = new Animal(new Vector2d(1, 2));
         map.place(animal);
@@ -59,7 +68,7 @@ class RectangularMapTest {
     }
 
     @Test
-    void check_getElements_RectangularMap() {
+    void check_getElements_RectangularMap() throws IncorrectPositionException {
         RectangularMap map = new RectangularMap(5, 5);
         Animal animal = new Animal(new Vector2d(1, 2));
         map.place(animal);

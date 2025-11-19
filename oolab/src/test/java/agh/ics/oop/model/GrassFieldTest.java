@@ -10,7 +10,7 @@ import java.util.Collection;
 
 class GrassFieldTest {
     @Test
-    void check_canMoveTo_WhenPlaceOccupied() {
+    void check_canMoveTo_WhenPlaceOccupied() throws IncorrectPositionException {
         GrassField map = new GrassField(10);
         Animal animal = new Animal(new Vector2d(1, 2));
         map.place(animal);
@@ -18,7 +18,7 @@ class GrassFieldTest {
     }
 
     @Test
-    void check_PlacingAnimalToMap() {
+    void check_PlacingAnimalToMap() throws IncorrectPositionException {
         GrassField map = new GrassField(10);
         Animal animal = new Animal(new Vector2d(1, 2));
         assertTrue(map.place(animal));
@@ -27,7 +27,7 @@ class GrassFieldTest {
     }
 
     @Test
-    void check_AnimalMovesCorrectly() {
+    void check_AnimalMovesCorrectly() throws IncorrectPositionException {
         GrassField map = new GrassField(10);
         Animal animal = new Animal(new Vector2d(1, 2));
         map.place(animal);
@@ -38,7 +38,7 @@ class GrassFieldTest {
     }
 
     @Test
-    void check_PlaceIsOccupiedAndIsCorrectObjectAt() {
+    void check_PlaceIsOccupiedAndIsCorrectObjectAt() throws IncorrectPositionException {
         GrassField map = new GrassField(10);
         Animal animal = new Animal(new Vector2d(1, 2));
         map.place(animal);
@@ -48,7 +48,7 @@ class GrassFieldTest {
     }
 
     @Test
-    void check_IsNumberAndPlaceOfGrassCorrectlyAndAnimalOverGrass() {
+    void check_IsNumberAndPlaceOfGrassCorrectlyAndAnimalOverGrass() throws IncorrectPositionException {
         GrassField map = new GrassField(10);
         int counter = 0;
         Vector2d position = new Vector2d(0, 0);
@@ -73,7 +73,7 @@ class GrassFieldTest {
     }
 
     @Test
-    void check_getElements() {
+    void check_getElements() throws IncorrectPositionException {
         GrassField map = new GrassField(10);
         Animal animal = new Animal(new Vector2d(1, 2));
         map.place(animal);

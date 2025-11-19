@@ -22,7 +22,10 @@ public class RectangularMap extends AbstractWorldMap {
     }
 
     @Override
-    public String toString() {
-        return visualizer.draw(new Vector2d(0, 0), new Vector2d(width, height));
+    public Boundary getCurrentBounds() {
+        Vector2d lowerLeft = new Vector2d(0, 0);
+        Vector2d upperRight = new Vector2d(width, height);
+        return new Boundary(lowerLeft, upperRight);
     }
+
 }
