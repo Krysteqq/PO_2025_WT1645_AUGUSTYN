@@ -2,17 +2,24 @@ package agh.ics.oop.model;
 
 import agh.ics.oop.model.util.MapVisualizer;
 
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Collection;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.*;
+
 import agh.ics.oop.Vector2d;
 
 public abstract class AbstractWorldMap implements WorldMap {
     protected Map<Vector2d, Animal> animals = new HashMap<>();
     protected MapVisualizer visualizer = new MapVisualizer(this);
     private List<MapChangeListener> observers = new ArrayList<>();
+    private final int id;
+    private static int idCounter = 0;
+
+    public AbstractWorldMap() {
+        this.id = ++ idCounter;
+    }
+
+    public int getId() {
+        return id;
+    }
 
     @Override
     public boolean canMoveTo(Vector2d position) {
