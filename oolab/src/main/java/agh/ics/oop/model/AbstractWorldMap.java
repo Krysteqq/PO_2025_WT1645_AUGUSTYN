@@ -1,0 +1,58 @@
+package agh.ics.oop.model;
+
+import agh.ics.oop.model.util.MapVisualizer;
+
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Collection;
+import java.util.ArrayList;
+import agh.ics.oop.Vector2d;
+
+public abstract class AbstractWorldMap implements WorldMap{
+    protected Map<Vector2d, Animal> animals = new HashMap<>();
+    protected MapVisualizer visualizer = new MapVisualizer(this);
+
+    @Override
+    public boolean canMoveTo(Vector2d position) {
+        return !animals.containsKey(position);
+    }
+
+    @Override
+    public boolean place(Animal animal) {
+        if (canMoveTo(animal.getPosition())) {
+            animals.put(animal.getPosition(), animal);
+            return true;
+        }
+        return false;
+    }
+
+    @Override
+    public void move(Animal animal, MoveDirection direction) {
+        Vector2d oldPosition = animal.getPosition();
+        animal.move(direction, this);
+        Vector2d newPosition = animal.getPosition();
+        if (!oldPosition.equals(newPosition)) {
+            animals.remove(oldPosition);
+            animals.put(newPosition, animal);
+        }
+    }
+
+    @Override
+    public boolean isOccupied(Vector2d position) {
+        return animals.containsKey(position);
+    }
+
+    @Override
+    public WorldElement objectAt(Vector2d position) {
+        if (animals.containsKey(position)) {
+            return animals.get(position);
+        }
+        return null;
+    }
+
+    @Override
+    public Collection<WorldElement> getElements() {
+        return new ArrayList<>(animals.values());
+    }
+
+}
