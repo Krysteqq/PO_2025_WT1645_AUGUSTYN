@@ -15,7 +15,7 @@ public class OptionsParser {
                 case "b" -> result.add(MoveDirection.BACKWARD);
                 case "r" -> result.add(MoveDirection.RIGHT);
                 case "l" -> result.add(MoveDirection.LEFT);
-                default -> {}
+                default -> throw new IllegalArgumentException(arg + "is not legal move specification");
             }
         }
         return result;

@@ -45,27 +45,26 @@ public class GrassField extends AbstractWorldMap{
     }
 
     @Override
-    public String toString() {
-        Vector2d lowerLeft = new Vector2d(Integer.MAX_VALUE, Integer.MAX_VALUE);
-        Vector2d upperRight = new Vector2d(Integer.MIN_VALUE, Integer.MIN_VALUE);
-
-        for (Vector2d position: animals.keySet()) {
-            lowerLeft = lowerLeft.lowerLeft(position);
-            upperRight = upperRight.upperRight(position);
-        }
-
-        for (Vector2d position: grasses.keySet()) {
-            lowerLeft = lowerLeft.lowerLeft(position);
-            upperRight = upperRight.upperRight(position);
-        }
-
-        return visualizer.draw(lowerLeft, upperRight);
-    }
-
-    @Override
     public Collection<WorldElement> getElements() {
         Collection<WorldElement> elements = new ArrayList<>(animals.values());
         elements.addAll(grasses.values());
         return elements;
     }
+
+    @Override
+    public Boundary getCurrentBounds() {
+        Vector2d lowerLeft = new Vector2d(Integer.MAX_VALUE, Integer.MAX_VALUE);
+        Vector2d upperRight = new Vector2d(Integer.MIN_VALUE, Integer.MIN_VALUE);
+
+        for (Vector2d pos : animals.keySet()) {
+            lowerLeft = lowerLeft.lowerLeft(pos);
+            upperRight = upperRight.upperRight(pos);
+        }
+        for (Vector2d pos : grasses.keySet()) {
+            lowerLeft = lowerLeft.lowerLeft(pos);
+            upperRight = upperRight.upperRight(pos);
+        }
+        return new Boundary(lowerLeft, upperRight);
+    }
+
 }
