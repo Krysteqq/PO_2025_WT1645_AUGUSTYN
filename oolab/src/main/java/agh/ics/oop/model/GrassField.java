@@ -30,6 +30,19 @@ public class GrassField extends AbstractWorldMap{
         }
     }
 
+    @Override
+    public void move(Animal animal, MoveDirection direction) {
+        super.move(animal, direction);
+
+        Vector2d position = animal.getPosition();
+
+        if (grasses.containsKey(position)) {
+            grasses.remove(position);
+
+            mapChanged("Zwierzak zjadł trawę na pozycji " + position);
+        }
+    }
+
 
     @Override
     public boolean isOccupied(Vector2d position) {
