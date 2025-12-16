@@ -53,4 +53,6 @@ public interface WorldMap extends MoveValidator {
     void removeObserver(MapChangeListener observer);
 
     void mapChanged(String message);
+
+    int getId();
 }

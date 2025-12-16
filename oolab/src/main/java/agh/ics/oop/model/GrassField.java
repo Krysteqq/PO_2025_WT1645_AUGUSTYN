@@ -16,6 +16,7 @@ public class GrassField extends AbstractWorldMap{
     private final Random random = new Random();
 
     public GrassField (int grassPoints) {
+        super();
         this.grassPoints = grassPoints;
         generateGrass(grassPoints);
     }
