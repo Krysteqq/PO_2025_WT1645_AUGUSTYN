@@ -24,16 +24,34 @@ public class Simulation {
         }
     }
 
+    // Wewnątrz klasy public class Simulation
+
     public void run() {
         int n = animals.size();
-        if (n == 0) {
+        if (n == 0 || directions.isEmpty()) {
             return;
         }
 
-        for (int i = 0; i < directions.size(); i++) {
-            MoveDirection move = directions.get(i);
+        int i = 0; // Licznik ruchów i zwierząt
+
+        // Zmieniamy pętlę for na nieskończoną pętlę while(true)
+        while (true) {
+            // Wybieranie ruchu i zwierzęcia cyklicznie
+            MoveDirection move = directions.get(i % directions.size()); // Używamy modulo na directions.size()
             Animal animal = animals.get(i % n);
+
             map.move(animal, move);
+
+            try {
+                Thread.sleep(500);
+            } catch (InterruptedException e) {
+                // Obsługa przerwania (np. gdybyśmy dodali przycisk STOP)
+                Thread.currentThread().interrupt();
+                System.out.println("Symulacja przerwana.");
+                return;
+            }
+
+            i++; // Inkrementujemy licznik
         }
     }
 }

@@ -54,6 +54,10 @@ public class SimulationEngine {
         }
     }
 
+    public boolean isTerminated() {
+        return pool != null && pool.isTerminated();
+    }
+
     public void runAsyncInThreadPool() {
         pool = Executors.newFixedThreadPool(4);
 
